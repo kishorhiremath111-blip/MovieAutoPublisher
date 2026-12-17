@@ -9,7 +9,7 @@ Prompt Video Studio is an additional workflow for `MovieAutoPublisher`. It is ke
 - Multiple moving video shots stitched into a 30, 45, 50 or 60 second video.
 - Hindi male narration (`hi-IN-MadhurNeural`) or English male narration (`en-US-AndrewMultilingualNeural`).
 - Word-timed white-to-yellow karaoke captions.
-- Top HUD labels, soft generated background music and final MP4 export.
+- Top HUD labels, soft generated background music, transition whooshes/impacts and final MP4 export.
 - Output: `prompt-video-studio/output/final.mp4`.
 
 The system uses original characters and visual motifs. It aims for the uploaded reference's general cinematic 3D editing language; it does not reproduce copyrighted anime characters, logos, named powers or exact scenes. Character continuity is guided with a reusable character description, but generative video can still introduce small visual differences between clips.
@@ -51,7 +51,7 @@ These are estimates before any applicable taxes or price changes. Gemini usage m
 - Video model: `fal-ai/kling-video/v3/standard/text-to-video`.
 - Text planning: `gemini-3.8-flash` by default (`GEMINI_MODEL` can override it).
 - Output: MP4, 720 x 1280, 30 FPS, H.264 video and AAC audio.
-- Native Kling audio is disabled; voice-over and music are mixed in post-production.
+- Native Kling audio is disabled; voice-over, music and generated transition SFX are mixed in post-production.
 - GitHub Actions artifact retention is 7 days. Download the MP4 before it expires.
 - This workflow makes the video artifact only. It does not automatically upload to YouTube.
 
