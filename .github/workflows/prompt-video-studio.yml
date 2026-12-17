@@ -58,6 +58,9 @@ jobs:
       - name: Install Python packages
         run: python -m pip install --upgrade pip && python -m pip install -r prompt-video-studio/requirements.txt
 
+      - name: Compile-check the generator
+        run: python -m py_compile prompt-video-studio/generate.py prompt-video-studio/run.py prompt-video-studio/add_sfx.py
+
       - name: Generate animated video, voice and captions
         run: python prompt-video-studio/run.py
         env:
@@ -67,6 +70,9 @@ jobs:
           GEMINI_MODEL: gemini-3.8-flash
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+
+      - name: Add cinematic transition sound effects
+        run: python prompt-video-studio/add_sfx.py
 
       - name: Upload finished MP4 and project files
         uses: actions/upload-artifact@v4
