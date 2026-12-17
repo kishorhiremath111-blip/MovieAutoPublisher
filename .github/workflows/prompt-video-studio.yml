@@ -1,0 +1,77 @@
+name: Prompt Video Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Apni video ka idea yahan likho"
+        required: true
+        type: string
+      duration:
+        description: "Final video ki length"
+        required: true
+        type: choice
+        options:
+          - "30"
+          - "45"
+          - "50"
+          - "60"
+        default: "50"
+      voice_language:
+        description: "Voice-over language"
+        required: true
+        type: choice
+        options:
+          - hi
+          - en
+        default: hi
+
+concurrency:
+  group: prompt-video-studio
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate-video:
+    name: Generate video from prompt
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: prompt-video-studio/requirements.txt
+
+      - name: Install FFmpeg and subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          fc-cache -f
+
+      - name: Install Python packages
+        run: python -m pip install --upgrade pip && python -m pip install -r prompt-video-studio/requirements.txt
+
+      - name: Generate animated video, voice and captions
+        run: python prompt-video-studio/generate.py
+        env:
+          VIDEO_PROMPT: ${{ inputs.prompt }}
+          VIDEO_DURATION: ${{ inputs.duration }}
+          VOICE_LANGUAGE: ${{ inputs.voice_language }}
+          GEMINI_MODEL: gemini-3.8-flash
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+
+      - name: Upload finished MP4 and project files
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-video-output
+          path: prompt-video-studio/output/
+          if-no-files-found: error
+          retention-days: 7
