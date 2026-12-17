@@ -59,7 +59,7 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -r prompt-video-studio/requirements.txt
 
       - name: Generate animated video, voice and captions
-        run: python prompt-video-studio/generate.py
+        run: python prompt-video-studio/run.py
         env:
           VIDEO_PROMPT: ${{ inputs.prompt }}
           VIDEO_DURATION: ${{ inputs.duration }}
